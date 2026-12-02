@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+.uv-cache/
+.uv-python/
+.npm-cache/
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+backend/data/
+*.sqlite3*
+*.log
+.qa/

@@ -1,0 +1,23 @@
+[Unit]
+Description=Research Lab FastAPI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=research-lab
+Group=research-lab
+WorkingDirectory=/opt/research-lab/backend
+EnvironmentFile=/etc/research-lab/backend.env
+Environment=AUTH_COOKIE_SECURE=true
+ExecStart=/opt/research-lab/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --timeout-graceful-shutdown 5
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+StateDirectory=research-lab
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+{
+  "name": "research-lab",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start.mjs"
+  }
+}
